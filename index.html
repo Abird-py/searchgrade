@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>成绩查询</title>
+    <style>
+        /* 样式保持不变 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 400px;
+            overflow: hidden;
+        }
+        
+        .header {
+            background: #07c160;
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 22px;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 25px;
+        }
+        
+        .search-box {
+            margin-bottom: 20px;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #f0f0f0;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        
+        .search-input:focus {
+            border-color: #07c160;
+        }
+        
+        .search-btn {
+            width: 100%;
+            background: #07c160;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 15px;
+        }
+        
+        .search-btn:hover {
+            background: #06a652;
+        }
+        
+        .result-section {
+            display: none;
+            margin-top: 25px;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .student-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .student-name {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .score-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .score-item:last-child {
+            border-bottom: none;
+        }
+        
+        .score-label {
+            color: #666;
+        }
+        
+        .score-value {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .total-score {
+            background: #07c160;
+            color: white;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-align: center;
+            margin-top: 10px;
+        }
+        
+        .no-result {
+            text-align: center;
+            padding: 30px;
+            color: #e74c3c;
+            display: none;
+        }
+        
+        .tips {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 6px;
+            padding: 12px;
+            font-size: 14px;
+            color: #856404;
+            margin-top: 20px;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 20px;
+            display: none;
+        }
+        
+        .loading-spinner {
+            width: 30px;
+            height: 30px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #07c160;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊📊 成绩查询系统</h1>
+            <p>输入姓名查看个人成绩</p>
+        </div>
+        
+        <div class="content">
+            <div class="search-box">
+                <input type="text" class="search-input" id="nameInput" placeholder="请输入您的姓名">
+                <button class="search-btn" id="searchBtn">查询成绩</button>
+            </div>
+            
+            <div class="loading" id="loading">
+                <div class="loading-spinner"></div>
+                <p>查询中...</p>
+            </div>
+            
+            <div class="no-result" id="noResult">
+                <p>❌❌ 未找到该学生的成绩信息</p>
+                <p style="font-size: 14px; margin-top: 10px;">请检查姓名是否正确</p>
+            </div>
+            
+            <div class="result-section" id="resultSection">
+                <div class="student-card">
+                    <div class="student-name" id="studentName"></div>
+                    <div class="score-item">
+                        <span class="score-label">行政班级：</span>
+                        <span class="score-value" id="studentClass"></span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">语文：</span>
+                        <span class="score-value" id="chineseScore"></span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">数学：</span>
+                        <span class="score-value" id="mathScore"></span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">英语：</span>
+                        <span class="score-value" id="englishScore"></span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">政治：</span>
+                        <span class="score-value" id="politicsScore"></span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">历史：</span>
+                        <span class="score-value" id="historyScore"></span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">地理：</span>
+                        <span class="score-value" id="geographyScore"></span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">生物：</span>
+                        <span class="score-value" id="biologyScore"></span>
+                    </div>
+                    <div class="total-score" id="totalScore"></div>
+                </div>
+            </div>
+            
+            <div class="tips">
+                💡💡 提示：请确保输入的姓名与成绩单上的姓名完全一致
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 加密的学生数据（Base64编码）
+        const encryptedData = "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";
+        
+        // 解密函数
+        function decryptData(encrypted) {
+            try {
+                const decoded = atob(encrypted);
+                const jsonStr = decoded.replace(/\[/g, '[').replace(/\]/g, ']');
+                return JSON.parse(jsonStr);
+            } catch (e) {
+                console.error('解密失败:', e);
+                return [];
+            }
+        }
+        
+        // 获取DOM元素
+        const nameInput = document.getElementById('nameInput');
+        const searchBtn = document.getElementById('searchBtn');
+        const resultSection = document.getElementById('resultSection');
+        const noResult = document.getElementById('noResult');
+        const loading = document.getElementById('loading');
+        const studentName = document.getElementById('studentName');
+        const studentClass = document.getElementById('studentClass');
+        const chineseScore = document.getElementById('chineseScore');
+        const mathScore = document.getElementById('mathScore');
+        const englishScore = document.getElementById('englishScore');
+        const politicsScore = document.getElementById('politicsScore');
+        const historyScore = document.getElementById('historyScore');
+        const geographyScore = document.getElementById('geographyScore');
+        const biologyScore = document.getElementById('biologyScore');
+        const totalScore = document.getElementById('totalScore');
+
+        // 搜索功能
+        searchBtn.addEventListener('click', searchStudent);
+        nameInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchStudent();
+            }
+        });
+
+        function searchStudent() {
+            const inputName = nameInput.value.trim();
+            
+            if (!inputName) {
+                showMessage('请输入姓名');
+                return;
+            }
+            
+            // 显示加载动画
+            loading.style.display = 'block';
+            resultSection.style.display = 'none';
+            noResult.style.display = 'none';
+            
+            // 模拟网络请求延迟
+            setTimeout(() => {
+                // 解密数据并查找学生
+                const students = decryptData(encryptedData);
+                const student = students.find(s => s[1] === inputName);
+                
+                if (student) {
+                    // 显示学生信息
+                    studentName.textContent = student[1];
+                    studentClass.textContent = student[2];
+                    chineseScore.textContent = student[3];
+                    mathScore.textContent = student[4];
+                    englishScore.textContent = student[5];
+                    politicsScore.textContent = student[6];
+                    historyScore.textContent = student[7];
+                    geographyScore.textContent = student[8];
+                    biologyScore.textContent = student[9];
+                    totalScore.textContent = student[10];
+                    
+                    // 显示结果区域
+                    resultSection.style.display = 'block';
+                    noResult.style.display = 'none';
+                } else {
+                    // 显示无结果提示
+                    noResult.style.display = 'block';
+                    resultSection.style.display = 'none';
+                }
+                
+                loading.style.display = 'none';
+            }, 800);
+        }
+
+        function showMessage(msg) {
+            // 简单的消息提示
+            alert(msg);
+        }
+    </script>
+</body>
+</html>
