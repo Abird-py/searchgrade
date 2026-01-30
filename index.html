@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>成绩查询</title>
     <style>
-        /* 样式保持不变 */
         * {
             margin: 0;
             padding: 0;
@@ -186,7 +185,7 @@
 <body>
     <div class="container">
         <div class="header">
-            <h1>📊📊 成绩查询系统</h1>
+            <h1>📊 成绩查询系统</h1>
             <p>输入姓名查看个人成绩</p>
         </div>
         
@@ -202,7 +201,7 @@
             </div>
             
             <div class="no-result" id="noResult">
-                <p>❌❌ 未找到该学生的成绩信息</p>
+                <p>❌ 未找到该学生的成绩信息</p>
                 <p style="font-size: 14px; margin-top: 10px;">请检查姓名是否正确</p>
             </div>
             
@@ -246,27 +245,52 @@
             </div>
             
             <div class="tips">
-                💡💡 提示：请确保输入的姓名与成绩单上的姓名完全一致
+                💡 提示：请确保输入的姓名与成绩单上的姓名完全一致
             </div>
         </div>
     </div>
 
     <script>
-        // 加密的学生数据（Base64编码）
-        const encryptedData = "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";
-        
-        // 解密函数
-        function decryptData(encrypted) {
-            try {
-                const decoded = atob(encrypted);
-                const jsonStr = decoded.replace(/\[/g, '[').replace(/\]/g, ']');
-                return JSON.parse(jsonStr);
-            } catch (e) {
-                console.error('解密失败:', e);
-                return [];
-            }
-        }
-        
+        // 学生成绩数据
+        const students = [
+            { 序号: 1, 姓名: "笪庆文", 行政班级: "01班", 语文: 81, 数学: 83, 英语: 92, 政治: 54, 历史: 51, 地理: 49, 生物: 44, 总分: 454 },
+            { 序号: 2, 姓名: "许心瑶", 行政班级: "01班", 语文: 78, 数学: 77, 英语: 91, 政治: 55, 历史: 56, 地理: 39, 生物: 43, 总分: 439 },
+            { 序号: 3, 姓名: "任子乔", 行政班级: "01班", 语文: 73, 数学: 79, 英语: 90, 政治: 55, 历史: 51, 地理: 47, 生物: 41, 总分: 436 },
+            { 序号: 4, 姓名: "戎梦瑶", 行政班级: "01班", 语文: 83, 数学: 78, 英语: 88, 政治: 53, 历史: 46, 地理: 42, 生物: 43, 总分: 433 },
+            { 序号: 5, 姓名: "曾欣妍", 行政班级: "01班", 语文: 89, 数学: 66, 英语: 84, 政治: 51, 历史: 55, 地理: 42, 生物: 44, 总分: 431 },
+            { 序号: 6, 姓名: "蔡宇浩", 行政班级: "01班", 语文: 81, 数学: 67, 英语: 85, 政治: 54, 历史: 49, 地理: 47, 生物: 45, 总分: 428 },
+            { 序号: 7, 姓名: "章皓辰", 行政班级: "01班", 语文: 80, 数学: 63, 英语: 81, 政治: 45, 历史: 51, 地理: 46, 生物: 48, 总分: 414 },
+            { 序号: 8, 姓名: "朱昊宇", 行政班级: "01班", 语文: 76, 数学: 80, 英语: 64, 政治: 55, 历史: 53, 地理: 44, 生物: 41, 总分: 413 },
+            { 序号: 9, 姓名: "罗子轩", 行政班级: "01班", 语文: 82, 数学: 73, 英语: 65, 政治: 55, 历史: 52, 地理: 44, 生物: 40, 总分: 411 },
+            { 序号: 10, 姓名: "吴慧然", 行政班级: "01班", 语文: 77, 数学: 67, 英语: 83, 政治: 54, 历史: 42, 地理: 37, 生物: 46, 总分: 406 },
+            { 序号: 11, 姓名: "周洪羽", 行政班级: "01班", 语文: 82, 数学: 64, 英语: 78, 政治: 54, 历史: 46, 地理: 45, 生物: 37, 总分: 406 },
+            { 序号: 12, 姓名: "章诗媛", 行政班级: "01班", 语文: 82, 数学: 65, 英语: 87, 政治: 49, 历史: 48, 地理: 33, 生物: 36, 总分: 400 },
+            { 序号: 13, 姓名: "陈锦州", 行政班级: "01班", 语文: 74, 数学: 70, 英语: 81, 政治: 52, 历史: 47, 地理: 37, 生物: 34, 总分: 395 },
+            { 序号: 14, 姓名: "夏月", 行政班级: "01班", 语文: 78, 数学: 72, 英语: 66, 政治: 50, 历史: 46, 地理: 46, 生物: 37, 总分: 395 },
+            { 序号: 15, 姓名: "王梓轩", 行政班级: "01班", 语文: 79, 数学: 73, 英语: 74, 政治: 46, 历史: 43, 地理: 38, 生物: 35, 总分: 388 },
+            { 序号: 16, 姓名: "王誉涵", 行政班级: "01班", 语文: 80, 数学: 57, 英语: 60, 政治: 54, 历史: 41, 地理: 38, 生物: 45, 总分: 375 },
+            { 序号: 17, 姓名: "窦浩宇", 行政班级: "01班", 语文: 74, 数学: 50, 英语: 55, 政治: 51, 历史: 47, 地理: 49, 生物: 42, 总分: 368 },
+            { 序号: 18, 姓名: "朱颂場", 行政班级: "01班", 语文: 71, 数学: 59, 英语: 55, 政治: 38, 历史: 38, 地理: 33, 生物: 26, 总分: 320 },
+            { 序号: 19, 姓名: "甘俊浩", 行政班级: "01班", 语文: 63, 数学: 29, 英语: 48, 政治: 52, 历史: 48, 地理: 42, 生物: 35, 总分: 317 },
+            { 序号: 20, 姓名: "汤其乐", 行政班级: "01班", 语文: 66, 数学: 43, 英语: 44, 政治: 51, 历史: 41, 地理: 40, 生物: 32, 总分: 317 },
+            { 序号: 21, 姓名: "王文彦", 行政班级: "01班", 语文: 73, 数学: 51, 英语: 27, 政治: 43, 历史: 39, 地理: 40, 生物: 27, 总分: 300 },
+            { 序号: 22, 姓名: "韩奥蕊", 行政班级: "01班", 语文: 70, 数学: 41, 英语: 42, 政治: 41, 历史: 32, 地理: 32, 生物: 40, 总分: 298 },
+            { 序号: 23, 姓名: "王雨乐", 行政班级: "01班", 语文: 73, 数学: 44, 英语: 37, 政治: 47, 历史: 30, 地理: 40, 生物: 25, 总分: 296 },
+            { 序号: 24, 姓名: "时可可", 行政班级: "01班", 语文: 68, 数学: 41, 英语: 50, 政治: 38, 历史: 36, 地理: 27, 生物: 30, 总分: 290 },
+            { 序号: 25, 姓名: "笪梦琪", 行政班级: "01班", 语文: 76, 数学: 18, 英语: 46, 政治: 36, 历史: 35, 地理: 30, 生物: 23, 总分: 264 },
+            { 序号: 26, 姓名: "王丹", 行政班级: "01班", 语文: 73, 数学: 31, 英语: 30, 政治: 47, 历史: 25, 地理: 27, 生物: 25, 总分: 258 },
+            { 序号: 27, 姓名: "万雨彤", 行政班级: "01班", 语文: 71, 数学: 14, 英语: 52, 政治: 37, 历史: 24, 地理: 31, 生物: 27, 总分: 256 },
+            { 序号: 28, 姓名: "笪智宸", 行政班级: "01班", 语文: 63, 数学: 29, 英语: 22, 政治: 46, 历史: 30, 地理: 33, 生物: 25, 总分: 248 },
+            { 序号: 29, 姓名: "陶天佑", 行政班级: "01班", 语文: 66,数学: 19, 英语: 28, 政治: 35, 历史: 26, 地理: 41, 生物: 33, 总分: 248 },
+            { 序号: 30, 姓名: "王甜鑫", 行政班级: "01班", 语文: 66, 数学: 26, 英语: 11, 政治: 47, 历史: 27, 地理: 32, 生物: 31, 总分: 240 },
+            { 序号: 31, 姓名: "吕澄泓", 行政班级: "01班", 语文: 38, 数学: 45, 英语: 12, 政治: 30, 历史: 37, 地理: 36, 生物: 38, 总分: 236 },
+            { 序号: 32, 姓名: "丁昊天", 行政班级: "01班", 语文: 58, 数学: 35, 英语: 26, 政治: 33, 历史: 27, 地理: 29, 生物: 23, 总分: 231 },
+            { 序号: 33, 姓名: "闫丹丹", 行政班级: "01班", 语文: 74, 数学: 6, 英语: 39, 政治: 43, 历史: 23, 地理: 23, 生物: 23, 总分: 231 },
+            { 序号: 34, 姓名: "张涵", 行政班级: "01班", 语文: 55, 数学: 33, 英语: 23, 政治: 19, 历史: 24, 地理: 32, 生物: 38, 总分: 224 },
+            { 序号: 35, 姓名: "葛雪婷", 行政班级: "01班", 语文: 44, 数学: 7, 英语: 19, 政治: 45, 历史: 19, 地理: 23, 生物: 29, 总分: 186 },
+            { 序号: 36, 姓名: "笪永杰", 行政班级: "01班", 语文: 13, 数学: 2, 英语: 12, 政治: 6, 历史: 8, 地理: "-", 生物: "-", 总分: 41 }
+        ];
+
         // 获取DOM元素
         const nameInput = document.getElementById('nameInput');
         const searchBtn = document.getElementById('searchBtn');
@@ -307,22 +331,21 @@
             
             // 模拟网络请求延迟
             setTimeout(() => {
-                // 解密数据并查找学生
-                const students = decryptData(encryptedData);
-                const student = students.find(s => s[1] === inputName);
+                // 查找学生
+                const student = students.find(s => s.姓名 === inputName);
                 
                 if (student) {
                     // 显示学生信息
-                    studentName.textContent = student[1];
-                    studentClass.textContent = student[2];
-                    chineseScore.textContent = student[3];
-                    mathScore.textContent = student[4];
-                    englishScore.textContent = student[5];
-                    politicsScore.textContent = student[6];
-                    historyScore.textContent = student[7];
-                    geographyScore.textContent = student[8];
-                    biologyScore.textContent = student[9];
-                    totalScore.textContent = student[10];
+                    studentName.textContent = student.姓名;
+                    studentClass.textContent = student.行政班级;
+                    chineseScore.textContent = student.语文;
+                    mathScore.textContent = student.数学;
+                    englishScore.textContent = student.英语;
+                    politicsScore.textContent = student.政治;
+                    historyScore.textContent = student.历史;
+                    geographyScore.textContent = student.地理;
+                    biologyScore.textContent = student.生物;
+                    totalScore.textContent = student.总分;
                     
                     // 显示结果区域
                     resultSection.style.display = 'block';
